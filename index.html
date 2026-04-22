@@ -6,24 +6,25 @@
     <title>Document</title>
 </head>
 <body>
-    <div id="playerDiv" style="width:100%; padding-top:56.25%"></div>
-<script src="https://demo.nanocosmos.de/nanoplayer/api/release/nanoplayer.4.min.js"></script>
+<div id="playerDiv" style="width:100%; padding-top:56.25%"></div>
+<script src="https://demo.nanocosmos.de/nanoplayer/api/release/nanoplayer.5.min.js"></script>
 <script>
 var player;
 var config = {
 	"source": {
 		"group": {
-			"id": "c17a332e-ad69-47b2-bf40-811a1e94d721",
+			"id": "4ded24c4-821f-4a9e-8699-61bafb79893c",
 			"apiurl": "https://bintu.nanocosmos.de"
 		},
 		"options": {
 			"adaption": {
-				"rule": "none"
+				"rule": "deviationOfMean2"
 			}
 		},
 		"startIndex": 0
 	},
 	"playback": {
+		"enableMediaOverQuic": true,
 		"latencyControlMode": "balancedadaptive",
 		"autoplay": true,
 		"automute": true,
@@ -32,7 +33,25 @@ var config = {
 	"style": {
 		"width": "auto",
 		"height": "auto"
-	}
+	},
+	"tweaks": {
+        "buffer": {
+            "min": 1.2,
+            "start": 1.5,
+            "target": 2.2,
+            "limit": 2.7,
+            "max": 8.0
+        }
+    }
+	// "tweaks": {
+    //     "buffer": {
+    //         "min": 0.2,
+    //         "start": 0.5,
+    //         "target": 1.2,
+    //         "limit": 1.7,
+    //         "max": 8.0
+    //     }
+    // }
 };
 document.addEventListener('DOMContentLoaded', function () {
     player = new NanoPlayer("playerDiv");
